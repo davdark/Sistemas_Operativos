@@ -1,0 +1,24 @@
+services:
+  # ─── Express API backend ─────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      target: api
+    container_name: fog-api
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+
+  # ─── Nginx frontend + reverse proxy ─────────────────────────────────
+  web:
+    build:
+      context: .
+      target: frontend
+    container_name: fog-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
